@@ -60,8 +60,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="w-full h-full rounded-t-[5rem] overflow-hidden relative bg-surface-dim">
             <Image
               src={currentImage}
-              alt={product.title}
+              alt={
+                product.imageAlts?.[selectedSwatchIndex] ||
+                `${product.title} — ${product.craftTechnique} in ${product.material}`
+              }
               fill
+              loading="lazy"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />

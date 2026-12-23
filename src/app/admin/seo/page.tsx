@@ -11,6 +11,8 @@ import {
   INITIAL_AUDIT_ISSUES,
   AI_META_TEMPLATES,
 } from "@/lib/seo/defaultSeoData";
+import { ImageSeoUploader } from "@/components/admin/ImageSeoUploader";
+import { MediaAsset } from "@/types/media";
 import { cn } from "@/lib/utils";
 
 type ActiveTab = "editor" | "serp" | "audit" | "sitemap" | "schema";
@@ -31,6 +33,8 @@ export default function AdminSeoPage() {
   const [isAuditing, setIsAuditing] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [ogPickerModalOpen, setOgPickerModalOpen] = useState(false);
+  const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([]);
   const [newKeywordInput, setNewKeywordInput] = useState("");
   const [pingStatus, setPingStatus] = useState<string | null>(null);
 
@@ -38,9 +42,10 @@ export default function AdminSeoPage() {
   useEffect(() => {
     async function loadSeoFromSupabase() {
       try {
-        const [pagesRes, settingsRes] = await Promise.all([
+        const [pagesRes, settingsRes, mediaRes] = await Promise.all([
           fetch("/api/admin/settings?key=seo_pages"),
           fetch("/api/admin/settings?key=seo_global_settings"),
+          fetch("/api/admin/media"),
         ]);
 
         if (pagesRes.ok) {
@@ -54,6 +59,13 @@ export default function AdminSeoPage() {
           const sData = await settingsRes.json();
           if (sData.value && Object.keys(sData.value).length > 0) {
             setSiteSettings(sData.value);
+          }
+        }
+
+        if (mediaRes.ok) {
+          const mData = await mediaRes.json();
+          if (Array.isArray(mData.assets)) {
+            setMediaAssets(mData.assets);
           }
         }
       } catch (err) {
@@ -235,6 +247,13 @@ export default function AdminSeoPage() {
               Unpublished Edits
             </span>
           )}
+          <Link
+            href="/admin/media"
+            className="px-3 py-1.5 rounded-lg bg-surface border border-outline-variant/60 text-secondary font-sans text-xs font-semibold hover:bg-surface-container transition-colors shadow-sm flex items-center gap-1.5"
+          >
+            <span className="material-symbols-outlined text-[16px]">add_photo_alternate</span>
+            <span>Image SEO Studio</span>
+          </Link>
           <button
             onClick={handleSave}
             type="button"
@@ -701,9 +720,19 @@ export default function AdminSeoPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-bold text-on-surface uppercase tracking-wider">
-                    Social Sharing Image (OG:Image)
-                  </label>
+                  <div className="flex items-center justify-between">
+                    <label className="font-bold text-on-surface uppercase tracking-wider">
+                      Social Sharing Image (OG:Image)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setOgPickerModalOpen(true)}
+                      className="text-[11px] font-bold text-secondary hover:text-primary flex items-center gap-1"
+                    >
+                      <span className="material-symbols-outlined text-[14px]">upload</span>
+                      <span>Upload / Pick SEO Image</span>
+                    </button>
+                  </div>
                   <div className="flex items-center gap-2">
                     <input
                       type="url"
@@ -714,7 +743,7 @@ export default function AdminSeoPage() {
                     <div className="relative w-9 h-9 rounded bg-surface-dim shrink-0 overflow-hidden border border-outline-variant/40">
                       <Image
                         src={currentPage.ogImage}
-                        alt="OG Preview"
+                        alt={currentPage.title || "OG Preview"}
                         fill
                         sizes="36px"
                         className="object-cover"
@@ -722,7 +751,7 @@ export default function AdminSeoPage() {
                     </div>
                   </div>
                   <span className="text-[10px] text-outline">
-                    Preview image for WhatsApp, iMessage, Facebook & X links.
+                    1200×630 WebP/JPEG recommended for WhatsApp, Facebook &amp; X preview cards.
                   </span>
                 </div>
               </div>
@@ -1411,6 +1440,91 @@ Sitemap: https://kusumika.com/sitemap.xml`}
               >
                 Close
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* OG IMAGE UPLOAD & MEDIA SEO PICKER MODAL                                  */}
+      {/* ========================================================================= */}
+      {ogPickerModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="og-picker-title"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div className="bg-surface p-6 rounded-2xl max-w-4xl w-full border border-outline-variant/60 shadow-2xl space-y-5 font-sans text-xs max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+              <div className="flex items-center gap-2 text-primary font-bold text-sm">
+                <span className="material-symbols-outlined text-[20px] text-secondary">
+                  add_photo_alternate
+                </span>
+                <span id="og-picker-title">
+                  Upload or Pick Optimized OG:Image for {currentPage.name}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOgPickerModalOpen(false)}
+                className="text-outline hover:text-on-surface text-lg font-bold p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            {mediaAssets.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="font-bold uppercase tracking-wider text-primary text-[11px]">
+                  Pick from Media SEO Library ({mediaAssets.length})
+                </h4>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-48 overflow-y-auto pr-1">
+                  {mediaAssets.map((asset) => (
+                    <button
+                      key={asset.id}
+                      type="button"
+                      onClick={() => {
+                        updateCurrentPage("ogImage", asset.url);
+                        setOgPickerModalOpen(false);
+                        showToast(`Applied ${asset.filename} as OG:Image`);
+                      }}
+                      className="group text-left rounded-xl border border-outline-variant/40 bg-surface-container-low hover:border-primary overflow-hidden transition-all"
+                    >
+                      <div className="relative aspect-[16/10] bg-surface-dim">
+                        <img
+                          src={asset.url}
+                          alt={asset.altText}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[9px] font-mono font-bold">
+                          {asset.seoScore}%
+                        </span>
+                      </div>
+                      <div className="p-2 truncate font-mono text-[10px] text-primary font-semibold">
+                        {asset.filename}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="pt-2 border-t border-outline-variant/30 space-y-2">
+              <h4 className="font-bold uppercase tracking-wider text-primary text-[11px]">
+                Or Upload &amp; Auto-Optimize New 1200×630 OG Image
+              </h4>
+              <ImageSeoUploader
+                defaultContext="og"
+                defaultLinkedPageId={currentPage.id}
+                compact={false}
+                onUploaded={(asset) => {
+                  setMediaAssets((prev) => [asset, ...prev]);
+                  updateCurrentPage("ogImage", asset.url);
+                  setOgPickerModalOpen(false);
+                  showToast(`Uploaded & applied ${asset.filename} as OG:Image (SEO ${asset.seoScore}/100)`);
+                }}
+              />
             </div>
           </div>
         </div>

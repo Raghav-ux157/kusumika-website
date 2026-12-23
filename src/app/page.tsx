@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Header, Footer } from "@/components/layout";
 import { ArchImageFrame, LotusDivider, ArtisanProvenanceStamp, WeaveMeter } from "@/components/brand";
 import { ProductCard, BulkQuoteModal } from "@/components/commerce";
@@ -187,10 +188,13 @@ export default function HomePage() {
                   className="group flex flex-col p-3 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-primary/40 hover:shadow-md transition-all select-none"
                 >
                   <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-surface-dim mb-3">
-                    <img
+                    <Image
                       src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      alt={`${cat.name} — ${cat.desc} crafted in Jaipur by Kusumika`}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <h3 className="font-serif text-base text-primary font-medium group-hover:text-secondary transition-colors line-clamp-1">

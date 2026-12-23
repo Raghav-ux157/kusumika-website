@@ -120,26 +120,32 @@ export default function AdminLoginPage() {
           {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-on-surface block">
-                Staff Email Address
+              <label htmlFor="staff-id-input" className="text-xs font-semibold text-on-surface block">
+                Staff ID or Email Address
               </label>
               <div className="relative">
                 <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
                   mail
                 </span>
                 <input
-                  type="email"
+                  id="staff-id-input"
+                  name="email"
+                  type="text"
+                  autoComplete="username"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="staff@kusumika.com"
+                  placeholder="kusumika"
                   className="w-full bg-surface-container-low text-on-surface text-xs pl-10 pr-3 py-2.5 rounded-xl border border-outline-variant/40 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-on-surface block">
+              <label htmlFor="staff-password-input" className="text-xs font-semibold text-on-surface block">
                 Password
               </label>
               <div className="relative">
@@ -147,7 +153,10 @@ export default function AdminLoginPage() {
                   lock
                 </span>
                 <input
+                  id="staff-password-input"
+                  name="password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -157,6 +166,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary p-1 rounded"
                 >
                   <span className="material-symbols-outlined text-[18px]">
@@ -194,11 +204,11 @@ export default function AdminLoginPage() {
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               <button
                 type="button"
-                onClick={() => fillPersona("admin@kusumika.com")}
+                onClick={() => fillPersona("kusumika")}
                 className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 text-left transition-colors"
               >
                 <div className="font-bold text-primary">👑 Admin</div>
-                <div className="text-[10px] text-on-surface-variant truncate">Full Access</div>
+                <div className="text-[10px] text-on-surface-variant truncate">ID: kusumika</div>
               </button>
 
               <button

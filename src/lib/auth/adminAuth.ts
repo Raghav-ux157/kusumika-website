@@ -18,8 +18,8 @@ export const DEV_STAFF_ACCOUNTS: Record<
   string,
   { password: string; role: StaffRole; fullName: string }
 > = {
-  "admin@kusumika.com": {
-    password: process.env.ADMIN_INITIAL_PASSWORD || "Kusumika@Atelier2026!",
+  "kusumika": {
+    password: process.env.ADMIN_INITIAL_PASSWORD || "123456",
     role: "admin",
     fullName: "Atelier Administrator",
   },
@@ -199,8 +199,12 @@ export async function authenticateStaffCredentials(
   // 1. LIVE SUPABASE AUTHENTICATION
   if (supabase) {
     try {
+      const supabaseEmail =
+        email === "kusumika"
+          ? process.env.ADMIN_INITIAL_EMAIL || "kusumika@kusumika.com"
+          : email;
       const { data: authData, error: authError } = await (supabase.auth as any).signInWithPassword({
-        email,
+        email: supabaseEmail,
         password,
       });
 

@@ -73,12 +73,23 @@ export const WebSiteJsonLd: React.FC = () => {
 };
 
 export const ProductJsonLd: React.FC<{ product: Product }> = ({ product }) => {
+  const imageObjects = product.images.map((imgUrl, idx) => ({
+    "@type": "ImageObject",
+    url: imgUrl,
+    contentUrl: imgUrl,
+    name: `${product.title} — View ${idx + 1}`,
+    caption:
+      product.imageAlts?.[idx] ||
+      `${product.title} crafted with ${product.craftTechnique} in ${product.material}`,
+    representativeOfPage: idx === 0,
+  }));
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
     description: product.subtitle || product.title,
-    image: product.images,
+    image: imageObjects,
     sku: product.slug,
     brand: {
       "@type": "Brand",

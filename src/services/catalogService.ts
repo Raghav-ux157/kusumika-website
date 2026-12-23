@@ -162,15 +162,23 @@ export async function fetchProducts(): Promise<Product[]> {
         stockCount: v.stock_count,
       }));
 
-      const images: string[] = (p.product_images || [])
-        .sort((a: any, b: any) => a.sort_order - b.sort_order)
-        .map((img: any) => {
-          let url = img.image_url;
-          if (url && !url.startsWith("http") && storageBaseUrl) {
-            url = `${storageBaseUrl}/${url.replace(/^\//, "")}`;
-          }
-          return url;
-        });
+      const sortedProductImages = (p.product_images || []).sort(
+        (a: any, b: any) => a.sort_order - b.sort_order
+      );
+
+      const images: string[] = sortedProductImages.map((img: any) => {
+        let url = img.image_url;
+        if (url && !url.startsWith("http") && storageBaseUrl) {
+          url = `${storageBaseUrl}/${url.replace(/^\//, "")}`;
+        }
+        return url;
+      });
+
+      const imageAlts: string[] = sortedProductImages.map(
+        (img: any, idx: number) =>
+          img.alt_text?.trim() ||
+          `${p.title} — ${p.weave_type} in ${p.material} (View ${idx + 1})`
+      );
 
       const categorySlug = (p.categories?.slug || "bedsheets-linens") as ProductCategory;
 
@@ -190,6 +198,7 @@ export async function fetchProducts(): Promise<Product[]> {
         rating: 4.9,
         reviewCount: 38,
         images: images.length > 0 ? images : [MOCK_CATALOG[0].images[0]],
+        imageAlts: imageAlts.length > 0 ? imageAlts : undefined,
         swatches: swatches.length > 0 ? swatches : MOCK_CATALOG[0].swatches,
         variants: variants.length > 0 ? variants : MOCK_CATALOG[0].variants,
         inStock: true,

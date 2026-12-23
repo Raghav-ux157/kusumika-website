@@ -30,8 +30,8 @@ if (fs.existsSync(envLocalPath)) {
 }
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000";
-const ADMIN_EMAIL = process.env.ADMIN_INITIAL_EMAIL || "admin@kusumika.com";
-const ADMIN_PASSWORD = process.env.ADMIN_INITIAL_PASSWORD || "Kusumika@Atelier2026!";
+const ADMIN_EMAIL = process.env.ADMIN_INITIAL_EMAIL || "kusumika";
+const ADMIN_PASSWORD = process.env.ADMIN_INITIAL_PASSWORD || "123456";
 
 let adminCookie = "";
 

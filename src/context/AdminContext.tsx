@@ -181,6 +181,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         return false; // Admin only
       case "seo":
         return activeRole === "sales";
+      case "media":
+        return activeRole === "sales" || activeRole === "warehouse";
       case "settings":
         return false; // Admin only
       default:

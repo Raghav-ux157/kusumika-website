@@ -187,9 +187,14 @@ export default function ProductDetailPage({
                 <div className="relative overflow-hidden rounded-t-[170px] sm:rounded-t-[230px] rounded-b-xl aspect-[4/5] w-full bg-surface-dim">
                   <Image
                     src={product.images[selectedImageIndex] || product.images[0]}
-                    alt={product.title}
+                    alt={
+                      product.imageAlts?.[selectedImageIndex] ||
+                      `${product.title} — ${product.craftTechnique} in ${product.material} (${product.origin})`
+                    }
                     fill
                     priority={true}
+                    loading="eager"
+                    {...({ fetchpriority: "high" } as any)}
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover transition-transform duration-700 hover:scale-105"
                   />
@@ -224,8 +229,12 @@ export default function ProductDetailPage({
                     >
                       <Image
                         src={img}
-                        alt={`${product.title} thumbnail ${idx + 1}`}
+                        alt={
+                          product.imageAlts?.[idx] ||
+                          `${product.title} — ${product.craftTechnique} detail view ${idx + 1}`
+                        }
                         fill
+                        loading="lazy"
                         sizes="80px"
                         className="object-cover"
                       />

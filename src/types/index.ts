@@ -39,6 +39,7 @@ export interface Product {
   rating: number;
   reviewCount: number;
   images: string[];
+  imageAlts?: string[];
   swatches: ProductSwatch[];
   variants?: ProductVariant[];
   inStock: boolean;

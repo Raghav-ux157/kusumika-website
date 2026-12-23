@@ -71,7 +71,7 @@ async function runTests() {
   const loginAdmin = await fetchNoFollow('/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'admin@kusumika.com', password: 'Kusumika@Atelier2026!' })
+    body: JSON.stringify({ email: 'kusumika', password: '123456' })
   });
   console.log('POST /api/admin/login (admin) -> Status:', loginAdmin.status);
   const adminCookieHeader = loginAdmin.headers.get('set-cookie');

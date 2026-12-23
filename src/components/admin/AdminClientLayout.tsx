@@ -77,6 +77,14 @@ const NAV_ITEMS = [
     roles: ["admin", "sales"],
   },
   {
+    path: "/admin/media",
+    id: "media",
+    label: "Media & Image SEO",
+    icon: "add_photo_alternate",
+    badge: "WebP",
+    roles: ["admin", "sales", "warehouse"],
+  },
+  {
     path: "/admin/settings",
     id: "settings",
     label: "Settings",

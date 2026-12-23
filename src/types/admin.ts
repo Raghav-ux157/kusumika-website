@@ -198,6 +198,7 @@ export const ROLE_ROUTE_PERMISSIONS: Record<string, StaffRole[]> = {
   "/admin/leads": ["admin", "sales"],
   "/admin/abandoned-carts": ["admin", "sales"],
   "/admin/seo": ["admin", "sales"],
+  "/admin/media": ["admin", "sales", "warehouse"],
   "/admin/inventory": ["admin", "warehouse"],
   "/admin/tickets": ["admin", "support"],
   "/admin/reports": ["admin"],

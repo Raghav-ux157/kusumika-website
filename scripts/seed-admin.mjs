@@ -34,8 +34,8 @@ const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const INITIAL_STAFF = [
   {
-    email: process.env.ADMIN_INITIAL_EMAIL || "admin@kusumika.com",
-    password: process.env.ADMIN_INITIAL_PASSWORD || "Kusumika@Atelier2026!",
+    email: process.env.ADMIN_INITIAL_EMAIL || "kusumika@kusumika.com",
+    password: process.env.ADMIN_INITIAL_PASSWORD || "123456",
     fullName: process.env.ADMIN_INITIAL_NAME || "Kusumika Atelier Admin",
     role: "admin",
   },

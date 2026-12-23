@@ -48,6 +48,8 @@ export const ArchImageFrame: React.FC<ArchImageFrameProps> = ({
             fill
             sizes="(max-width: 768px) 100vw, 600px"
             priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            {...(priority ? ({ fetchpriority: "high" } as any) : {})}
             className="object-cover transition-transform duration-700 hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent pointer-events-none" />
@@ -92,6 +94,8 @@ export const ArchImageFrame: React.FC<ArchImageFrameProps> = ({
           fill
           sizes="(max-width: 768px) 100vw, 400px"
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          {...(priority ? ({ fetchpriority: "high" } as any) : {})}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
